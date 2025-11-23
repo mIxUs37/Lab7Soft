@@ -1,15 +1,15 @@
 package com.example.lab7.dto;
 
 import lombok.Data;
-import lombok.Builder;
-import lombok.NoArgsConstructor;
-import lombok.AllArgsConstructor;
+
+import java.util.List;
 
 @Data
-@Builder
-@NoArgsConstructor
-@AllArgsConstructor
 public class StudentDto {
+
+    private Long id;
     private String name;
     private int age;
+
+    private List<GradeDto> grades;
 }

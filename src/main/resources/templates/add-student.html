@@ -1,24 +1,27 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
-  <title>Add Student</title>
+    <meta charset="UTF-8">
+    <title>Add Student</title>
 </head>
 <body>
 
-<h2>Add Student</h2>
+<h1>Add Student</h1>
 
-<form action="/students/add" method="post">
-  Name:<br>
-  <input type="text" name="name"><br><br>
+<form th:action="@{/students/add}"
+      th:object="${student}"
+      method="post">
 
-  Age:<br>
-  <input type="number" name="age"><br><br>
+    <label for="name">Name:</label><br>
+    <input type="text" id="name" th:field="*{name}" required><br><br>
 
-  <button type="submit">Add</button>
+    <label for="age">Age:</label><br>
+    <input type="number" id="age" th:field="*{age}" required><br><br>
+
+    <button type="submit">Save</button>
 </form>
 
-<br>
-<a href="/students">Back</a>
+<p><a th:href="@{/}">Back to journal</a></p>
 
 </body>
 </html>
